@@ -31,8 +31,7 @@ nav:
   - title: Resources
     url: /resources/
     children:
-      - {title: General resources, note: "Reading list, textbooks, software, schools, data archives and a small telescope to build", url: /resources/}
-      - {title: AI in scientific publishing, short: AI publishing, note: "Journal guidelines to help students and readers navigate AI use in scientific publication", url: /ai-in-scientific-publishing/}
+      - {title: General resources, note: "Reading list, textbooks, software, schools, data archives, a small telescope to build and journal guidelines on AI in publishing", url: /resources/}
       - {title: 2.3m Radio Telescope, short: 2.3m Telescope, note: "Manuals, memos and pictures of the KNU 2.3m telescope", url: /2-3m-radio-telescope/}
   - {title: Contact, url: /contact/}
 
@@ -47,6 +46,7 @@ home_highlights: 3
 # Old Google Sites addresses that should keep working.
 redirects:
   /home/: /
+  /ai-in-scientific-publishing/: /resources/#ai-in-scientific-publishing   # was its own page until 2026-12
 
 # Banner height per page: small | medium | large  (pages can also set banner_size in their front matter)
 banner_sizes: {}

@@ -44,13 +44,24 @@
 {% endif %}
 {% if led and led.papers %}
 <section class="led" id="led">
-  <h2>First- and corresponding-author papers ({{ led.papers|length }}{% if submitted %} + {{ submitted|length }} submitted{% endif %})</h2>
-  {% if submitted %}
+  {% set accepted = submitted|selectattr("status", "equalto", "accepted")|list %}
+  {% set pending = submitted|rejectattr("status", "equalto", "accepted")|list %}
+  <h2>First- and corresponding-author papers ({{ led.papers|length }}{% if accepted %} + {{ accepted|length }} accepted{% endif %}{% if pending %} + {{ pending|length }} submitted{% endif %})</h2>
+  {% if accepted %}
+  <h3 class="pubyear">Accepted</h3>
+  <ul class="pubs submitted">{% for p in accepted %}
+    <li><div class="t">{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
+        <div class="m">{{ p.authors_html }} {{ p.year }} · {{ p.journal }}, accepted{% if p.url and "arxiv.org" in p.url %} · arXiv:{{ p.url.rstrip("/").split("/")[-1] }}{% endif %}{% if p.role %} · {{ p.role }}{% endif %}</div></li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if pending %}
   <h3 class="pubyear">Submitted</h3>
-  <ul class="pubs submitted">{% for p in submitted %}
+  <ul class="pubs submitted">{% for p in pending %}
     <li><div class="t">{{ p.title }}</div>
         <div class="m">{{ p.authors_html }} {{ p.year }} · {{ p.journal }}, submitted{% if p.role %} · {{ p.role }}{% endif %}</div></li>{% endfor %}
   </ul>
+  {% endif %}
+  {% if submitted %}
   <h3 class="pubyear">Published</h3>
   {% endif %}
   <ul class="pubs">{% for p in led.papers %}
