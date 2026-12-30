@@ -47,9 +47,6 @@ groups:
   - name: Hyeon-Woo Jeong
     detail: 정현우; Ph.D. student at UST and KASI
     period: since 2021
-  - name: Georgios F. Paraschos
-    detail: advisory Ph.D. student at MPIfR
-    period: 2019-2022
 - label: Former Students and Interns
   people:
   - name: Chaewon Kim
@@ -120,3 +117,6 @@ groups:
     detail: 김지후, B.Sc. internship at KNU
     period: Aug 2022 - Feb 2023
     topic: VLBI-scale spectral analysis of compact symmetric objects (CSOs)
+  - name: Georgios F. Paraschos
+    detail: advisory Ph.D. student at MPIfR
+    period: 2019-2022
