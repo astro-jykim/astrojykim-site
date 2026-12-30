@@ -81,15 +81,15 @@ Ulsan National Institute of Science and Technology ([UNIST](https://www.unist.ac
 
 ## Grants
 
-- 2022-2027 |  "Observational study of black hole jet launching and gamma-ray radiation mechanisms at event-horizon-scales", 507,880,000 KRW from the National Research Foundation (NRF) of Korea (우수신진연구)
+- 2022-2027 |  "Observational study of black hole jet launching and gamma-ray radiation mechanisms at event-horizon-scales" from the National Research Foundation (NRF) of Korea (우수신진연구)
 
-- 2022-2024 |  "Astronomical Research using Large Radio Telescopes",  420,000,000 KRW, awarded by the NRF of Korea to a group of astronomers from seven institutes and universities (Chosun Univ., Chungnam Natl Univ., Sejong Univ. (PI inst.), Korea Astronomy and Space Sci. Inst., Kyungpook Natl Univ. (JYKim as representing co-I), Ulsan Natl Inst. of Science and Technology, Yonsei Univ.) (해외대형연구시설활용연구지원사업)
+- 2022-2024 |  "Astronomical Research using Large Radio Telescopes", awarded by the NRF of Korea to a group of astronomers from seven institutes and universities (Chosun Univ., Chungnam Natl Univ., Sejong Univ. (PI inst.), Korea Astronomy and Space Sci. Inst., Kyungpook Natl Univ. (JYKim as representing co-I), Ulsan Natl Inst. of Science and Technology, Yonsei Univ.) (해외대형연구시설활용연구지원사업)
 
-- 2022-2023 | "Support for First Innovation Labs", 80,000,000 KRW from the NRF of Korea (우수신진연구 최초혁신실험실 지원)
+- 2022-2023 | "Support for First Innovation Labs" from the NRF of Korea (우수신진연구 최초혁신실험실 지원)
 
-- 2023-2024 | Korea-EU ERC researcher exchange program, 7,000,000 KRW from the NRF of Korea (한-EU(ERC) 연구자교류협력)
+- 2023-2024 | Korea-EU ERC researcher exchange program from the NRF of Korea (한-EU(ERC) 연구자교류협력)
 
-- 2024 |  Individual research grant, 15,000,000 KRW from the Dongil Cultural Scholarship Foundation (동일문화장학재단)
+- 2024 |  Individual research grant from the Dongil Cultural Scholarship Foundation (동일문화장학재단)
 
 - 2025-2027 | KASA-KASI Contract Project on SKA (우주항공청 및 한국천문연구원 SKA 위탁사업)
 

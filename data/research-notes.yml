@@ -1,0 +1,19 @@
+# Research Notes of the AAS (RNAAS): moderated but not peer-reviewed, so NASA ADS does not mark them as
+# refereed. Shown at the end of /publications/ and not counted in the metrics.
+# scripts/sync_ads.py adds new notes and updates the citations at every build (matched by doi).
+# Entries here are never removed; one can also be added by hand.
+
+- title: A First-look Image of M87* from the 2026 EHT Monitoring Campaign
+  authors: Event Horizon Telescope Collaboration
+  year: 2026
+  journal: Research Notes of the American Astronomical Society
+  volume: 10, 324
+  doi: 10.3847/2515-5172/aebd91
+  url: https://doi.org/10.3847/2515-5172/aebd91
+- title: EVN 5 GHz e-VLBI Observations of SN2023ixf in M101
+  authors: Lee et al.
+  year: 2024
+  journal: Research Notes of the American Astronomical Society
+  volume: 8, 121
+  doi: 10.3847/2515-5172/ad454e
+  url: https://doi.org/10.3847/2515-5172/ad454e

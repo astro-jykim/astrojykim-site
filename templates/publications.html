@@ -2,7 +2,7 @@
 {% block main %}
 {% set before = site.publications_before %}
 <div class="prose publinks-top">{{ content }}</div>
-<div class="prose"><p class="chips toc"><a href="#metrics">Metrics</a>{% if led and led.papers %}<a href="#led">First- and corresponding-author papers</a><a href="#all-papers">All refereed papers</a>{% endif %}</p></div>
+<div class="prose"><p class="chips toc"><a href="#metrics">Metrics</a>{% if led and led.papers %}<a href="#led">First- and corresponding-author papers</a><a href="#all-papers">All refereed papers</a>{% endif %}{% if research_notes %}<a href="#research-notes">Research notes</a>{% endif %}</p></div>
 {% if stats %}
 <section class="pubstats" id="metrics">
   <p class="metrics-note">Metrics from <a href="https://scixplorer.org/search?q=orcid%3A0000-0001-8229-7183&sort=date%20desc%2C%20bibcode%20desc&p=1" target="_blank" rel="noopener">NASA SciX</a> · refereed papers only · updated weekly</p>
@@ -92,5 +92,14 @@
   {% endfor %}
 {% else %}
 <p class="prose" style="margin-top:22px;color:var(--ink-3)">The full list will appear here after the first ADS sync.</p>
+{% endif %}
+{% if research_notes %}
+<h2 class="section-label" id="research-notes" style="margin-top:40px">Research notes (not peer-reviewed, not counted in the metrics)</h2>
+<ul class="pubs">
+  {% for p in research_notes %}
+  <li><div class="t"><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a></div>
+      <div class="m">{{ p.authors }} {{ p.year }} · {{ p.journal }}{% if p.volume %}, {{ p.volume }}{% endif %}{% if p.citations %} · cited {{ p.citations }}×{% endif %}</div></li>
+  {% endfor %}
+</ul>
 {% endif %}
 {% endblock %}

@@ -334,6 +334,13 @@ class Builder:
             years.setdefault(p.get("year"), []).append({**p, "authors_short": short, "title_html": Markup(title)})
         return sorted(years.items(), key=lambda kv: -(kv[0] or 0))
 
+    @staticmethod
+    def starred_authors(s):
+        """All authors of a submitted.yml entry, with a star on the corresponding author."""
+        corr = s.get("corresponding") or ("Jae-Young Kim" if s.get("role") == "corresponding author" else "")
+        names = [x.strip() for x in str(s.get("authors") or "").split(",") if x.strip()]
+        return Markup(", ").join(Markup.escape(nm) + (STAR if nm == corr else "") for nm in names)
+
     def led_papers(self):
         """First-author papers and papers led by group members with JY Kim as (corresponding) co-author."""
         pubs = load_yaml("publications.yml", []) or []
@@ -389,13 +396,15 @@ class Builder:
                 # all names, with a star on the corresponding author: "Ryu & Kim★"
                 marked = [Markup.escape(nm) + (STAR if is_me(full) else "") for nm, full in zip(names, a)]
                 short = marked[0] if n == 1 else Markup(", ").join(marked[:-1]) + Markup(" & ") + marked[-1]
+            listed = published.get(str(p.get("doi") or "").lower())
+            if listed:         # keep the full author list and the star after ADS takes over the entry
+                short = self.starred_authors(listed)
             led.append({**p, "role": role, "authors_short": short,
                         "title_html": Markup(re.sub(r"&lt;(/?)(sup|sub|i|b)&gt;", r"<\1\2>", t, flags=re.I))})
         waiting = []   # shown in the list, not counted in the metrics (those are ADS only)
         for d, s in published.items():
             if d not in in_ads:
-                names = [x.strip().split()[-1] for x in str(s.get("authors") or "").split(",") if x.strip()]
-                waiting.append({**s, "authors_short": names[0] + (" et al." if len(names) > 1 else ""),
+                waiting.append({**s, "authors_short": self.starred_authors(s),
                                 "title_html": Markup.escape(s.get("title") or ""),
                                 "journal": ", ".join(str(s[k]) for k in ("journal", "volume") if s.get(k))})
         key = lambda p: (-(p.get("year") or 0), p.get("title") or "")
@@ -532,11 +541,9 @@ class Builder:
             ctx["led"] = self.led_papers()
             subs = []   # not refereed yet: listed, not counted
             for s in load_yaml("submitted.yml", []) or []:
-                corr = s.get("corresponding") or ("Jae-Young Kim" if s.get("role") == "corresponding author" else "")
-                names = [x.strip() for x in str(s.get("authors") or "").split(",") if x.strip()]
-                subs.append({**s, "authors_html": Markup(", ").join(
-                    Markup.escape(nm) + (STAR if nm == corr else "") for nm in names)})
+                subs.append({**s, "authors_html": self.starred_authors(s)})
             ctx["submitted"] = subs
+            ctx["research_notes"] = sorted(load_yaml("research-notes.yml", []) or [], key=lambda p: -(p.get("year") or 0))
             ctx["stats"] = self.pub_stats() if self.site.get("publication_stats", True) else None
         ctx.update(extra or {})
         return tpl.render(**ctx)
