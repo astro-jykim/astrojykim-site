@@ -8,6 +8,14 @@
 # bibcode / doi: used by scripts/sync_ads.py to recognise papers already listed.
 # =============================================================================
 
+- id: lee2027
+  title: The 86 GHz Ring-like Structure in M87 across Six Years of Global Millimeter VLBI Array Observations
+  links:
+  - text: Deokhyeong Lee, Jae-Young Kim et al., 2027 (ApJL)
+    url: https://iopscience.iop.org/article/10.3847/2041-8213/aecc45
+  - text: arXiv
+    url: https://arxiv.org/abs/2612.16513
+  doi: 10.3847/2041-8213/aecc45
 - id: ryu2026
   title: Compact Nuclei in Spiral-hosted Double-lobed Radio-loud Active Galactic Nuclei
   links:

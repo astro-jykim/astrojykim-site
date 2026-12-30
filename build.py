@@ -339,6 +339,11 @@ class Builder:
         pubs = load_yaml("publications.yml", []) or []
         cfg = load_yaml("publications-led.yml", {}) or {}
         inc, exc = set(cfg.get("include") or []), set(cfg.get("exclude") or [])
+        # "status: published" in submitted.yml: listed from there until ADS has the paper (same DOI)
+        published = {str(s["doi"]).lower(): s for s in load_yaml("submitted.yml", []) or []
+                     if s.get("status") == "published" and s.get("doi")}
+        in_ads = {str(p.get("doi") or "").lower(): p.get("bibcode") for p in pubs}
+        inc |= {in_ads[d] for d in published if d in in_ads}
 
         def is_me(name):
             n = (name or "").lower()
@@ -386,8 +391,15 @@ class Builder:
                 short = marked[0] if n == 1 else Markup(", ").join(marked[:-1]) + Markup(" & ") + marked[-1]
             led.append({**p, "role": role, "authors_short": short,
                         "title_html": Markup(re.sub(r"&lt;(/?)(sup|sub|i|b)&gt;", r"<\1\2>", t, flags=re.I))})
+        waiting = []   # shown in the list, not counted in the metrics (those are ADS only)
+        for d, s in published.items():
+            if d not in in_ads:
+                names = [x.strip().split()[-1] for x in str(s.get("authors") or "").split(",") if x.strip()]
+                waiting.append({**s, "authors_short": names[0] + (" et al." if len(names) > 1 else ""),
+                                "title_html": Markup.escape(s.get("title") or ""),
+                                "journal": ", ".join(str(s[k]) for k in ("journal", "volume") if s.get(k))})
         key = lambda p: (-(p.get("year") or 0), p.get("title") or "")
-        return {"papers": sorted(led, key=key),
+        return {"papers": sorted(led + waiting, key=key),
                 "first": sum(1 for p in led if p["role"] == "first author"),
                 "corresponding": sum(1 for p in led if p["role"] != "first author")}
 

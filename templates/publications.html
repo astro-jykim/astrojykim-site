@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block main %}
+{% set before = site.publications_before %}
 <div class="prose publinks-top">{{ content }}</div>
 <div class="prose"><p class="chips toc"><a href="#metrics">Metrics</a>{% if led and led.papers %}<a href="#led">First- and corresponding-author papers</a><a href="#all-papers">All refereed papers</a>{% endif %}</p></div>
 {% if stats %}
@@ -45,7 +46,7 @@
 {% if led and led.papers %}
 <section class="led" id="led">
   {% set accepted = submitted|selectattr("status", "equalto", "accepted")|list %}
-  {% set pending = submitted|rejectattr("status", "equalto", "accepted")|list %}
+  {% set pending = submitted|rejectattr("status", "in", ["accepted", "published"])|list %}
   <h2>First- and corresponding-author papers ({{ led.papers|length }}{% if accepted %} + {{ accepted|length }} accepted{% endif %}{% if pending %} + {{ pending|length }} submitted{% endif %})</h2>
   {% if accepted %}
   <h3 class="pubyear">Accepted</h3>
@@ -61,10 +62,15 @@
         <div class="m">{{ p.authors_html }} {{ p.year }} · {{ p.journal }}, submitted{% if p.role %} · {{ p.role }}{% endif %}</div></li>{% endfor %}
   </ul>
   {% endif %}
-  {% if submitted %}
+  {% if accepted or pending %}
   <h3 class="pubyear">Published</h3>
   {% endif %}
   <ul class="pubs">{% for p in led.papers %}
+    {% if before and p.year <= before.until and not (loop.previtem and loop.previtem.year <= before.until) %}
+  </ul>
+  <h3 class="pubyear">{{ before.label }} ({{ led.papers[-1].year }}–{{ before.until }})</h3>
+  <ul class="pubs">
+    {% endif %}
     <li><div class="t"><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title_html }}</a></div>
         <div class="m">{{ p.authors_short }} {{ p.year }} · {{ p.journal }} · {{ p.role }}{% if p.citations %} · cited {{ p.citations }}×{% endif %}</div></li>{% endfor %}
   </ul>
@@ -73,6 +79,9 @@
 {% endif %}
 {% if pubs_by_year %}
   {% for year, items in pubs_by_year %}
+  {% if before and year <= before.until and not (loop.previtem and loop.previtem[0] <= before.until) %}
+  <h2 class="section-label" id="before-unist">{{ before.label }} ({{ pubs_by_year[-1][0] }}–{{ before.until }})</h2>
+  {% endif %}
   <h2 class="pubyear">{{ year }}</h2>
   <ul class="pubs">
     {% for p in items %}

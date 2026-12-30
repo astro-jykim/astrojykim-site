@@ -72,4 +72,6 @@ banner_credits:
 
 # Publications page: journals moved to the end of "Where we publish" (e.g. MDPI journals).
 journals_last: [Galaxies, Universe]
+# Publications page: papers up to this year are listed under their own heading.
+publications_before: {until: 2023, label: Before joining UNIST}
 theme: lab   # look of the site: 'lab' (assets/css/theme-lab.css); remove this line for the plain look

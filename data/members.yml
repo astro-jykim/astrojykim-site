@@ -47,10 +47,6 @@ groups:
     period: since Sep 2026
     topic: Searching for IMBH candidates in dwarf galaxies by multi-epoch ASKAP, MWA, and other radio
       survey datasets
-  - name: Yoojin Choi
-    detail: 최유진, UNIST
-    period: Jul-Aug 2026
-    topic: Probing circular polarization in the core of M87 using multi-year VLBA 15 GHz observations
 - label: Advisory Students
   people:
   - name: Hyeon-Woo Jeong
@@ -64,6 +60,10 @@ groups:
     period: 2019-2022
 - label: Former Students and Interns
   people:
+  - name: Yoojin Choi
+    detail: 최유진, UNIST
+    period: Jul-Aug 2026
+    topic: Probing circular polarization in the core of M87 using multi-year VLBA 15 GHz observations
   - name: Byeongmin Park
     detail: 박병민, UNIST
     period: Mar-Jul 2026
