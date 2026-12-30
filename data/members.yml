@@ -47,6 +47,14 @@ groups:
   - name: Hyeon-Woo Jeong
     detail: 정현우; Ph.D. student at UST and KASI
     period: since 2021
+- label: Former Advisory Students
+  people:
+  - name: Myeongseok Nam
+    detail: 남명석, advisory student at UST and KASI
+    period: 2024 - Feb 2026
+  - name: Georgios F. Paraschos
+    detail: advisory Ph.D. student at MPIfR
+    period: 2019-2022
 - label: Former Students and Interns
   people:
   - name: Chaewon Kim
@@ -66,9 +74,6 @@ groups:
     detail: 이창열, UNIST
     period: Aug 2025-Feb 2026
     topic: A study of tethered galaxies as a novel source of energy in an expanding universe
-  - name: Myeongseok Nam
-    detail: 남명석, advisory student at UST and KASI
-    period: 2024 - Feb 2026
   - name: Jaejun Cho
     detail: 조재준, KNU
     period: Jul-Aug 2025
@@ -117,6 +122,3 @@ groups:
     detail: 김지후, B.Sc. internship at KNU
     period: Aug 2022 - Feb 2023
     topic: VLBI-scale spectral analysis of compact symmetric objects (CSOs)
-  - name: Georgios F. Paraschos
-    detail: advisory Ph.D. student at MPIfR
-    period: 2019-2022
