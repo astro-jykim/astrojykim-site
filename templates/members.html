@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block main %}
 <p class="members-intro">{{ md_inline(members.intro) }}</p>
-{% for g in members.groups %}
+{% for g in members.groups if g.people %}
 <section class="group">
   <h2>{{ g.label }}</h2>
   <ul class="people">
