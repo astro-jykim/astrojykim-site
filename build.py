@@ -528,7 +528,8 @@ class Builder:
             limit = self.site.get("home_highlights", 6) if layout == "home" else None
             ctx["cards"], ctx["highlights_total"] = self.highlight_cards(limit)
         if layout == "home":
-            ctx["programs"] = [{**p, "url": self.href(p["link"])} for p in fm.get("programs") or []]
+            ctx["programs"] = [{**p, "url": self.href(p["link"]), "figure": self.figure(p["image"], p["title"], thumb=True) if p.get("image") else None}
+                               for p in fm.get("programs") or []]
             ctx["research_figure"] = self.figure(fm["research_figure"], fm.get("research_caption", "")) if fm.get("research_figure") else None
             ctx["stats"] = self.pub_stats() if self.site.get("publication_stats", True) else None
         if layout == "members":

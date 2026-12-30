@@ -25,6 +25,8 @@
       <div><dt>Papers since {{ stats.recent_from }}</dt><dd>Refereed papers in the last five years, including large collaborations such as the EHT.</dd></div>
     </dl>
   </details>
+  <details class="numdefs charts">
+    <summary>Papers per year, most cited papers and journals</summary>
   <div class="pubgrid">
     <div class="pubpanel wide">
       <h3>Papers per year</h3>
@@ -41,6 +43,7 @@
       {% if journal_source %}<p class="jsrc">{{ journal_source }}.</p>{% endif %}
     </div>
   </div>
+  </details>
 </section>
 {% endif %}
 {% if led and led.papers %}

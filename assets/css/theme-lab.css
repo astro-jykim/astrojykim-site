@@ -311,3 +311,18 @@ footer { background: var(--surface); }
   .banner.hero .banner-credit { top: 100%; bottom: auto; left: auto; right: max(16px, calc((100% - var(--maxw)) / 2 + 16px));
     max-width: none; padding: 6px 0 0; color: var(--ink-3); text-shadow: none; font-size: 10.5px; text-align: right; }
 }
+
+/* 2026-12 tidy-up: home research cards, plain profile links and folded charts on Publications */
+.programs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-bottom: 12px; }
+.program { border-radius: 16px; }
+.program .thumb { aspect-ratio: 16 / 10; }
+.program .thumb img { object-fit: cover; }
+.program:nth-child(3) .thumb img { object-position: top; }   /* keep the close-ups of UHZ1 in the frame */
+.program .body { padding: 18px 20px 20px; }
+.program strong { display: block; font-size: 16.5px; letter-spacing: -0.01em; }
+.img-credit { margin: 0 0 8px; font-size: 12px; line-height: 1.5; color: var(--ink-3); }
+@media (max-width: 820px) { .programs { grid-template-columns: 1fr; gap: 20px; } }
+.l-home .cards { align-items: stretch; }
+.publinks-top .buttons { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.publinks-top .buttons a { border: 0; background: none; padding: 0; box-shadow: none; color: var(--accent); font-size: 15px; }
+details.numdefs + details.numdefs { margin-top: 0; }
