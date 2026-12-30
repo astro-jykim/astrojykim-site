@@ -497,7 +497,7 @@ h1, h2, h3, h4, .brand-name { font-family: var(--sans); font-weight: 700; letter
 
 /* highlight cards: show each picture whole, at its own shape (like the original site) */
 .cards { align-items: start; }
-.card .thumb { aspect-ratio: auto; background: none !important; }
+.card .thumb { aspect-ratio: auto; }
 .card .img .thumb img, .card .thumb img { height: auto; }
 .pubstats .nums span { font-family: var(--sans); font-size: 13px; }
 
@@ -689,7 +689,7 @@ main { padding-top: 44px; }
 .card { border: 0; border-radius: 0; background: none; overflow: visible; }
 .card:hover { transform: none; }
 .card .img { border: 0; background: none; }
-.card .thumb, .card .img .thumb { aspect-ratio: 16 / 10; background: var(--surface-2) !important; border-radius: 6px; overflow: hidden; }
+.card .thumb, .card .img .thumb { aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; }
 .card .thumb img, .card .img .thumb img { width: 100%; height: 100%; object-fit: contain; }
 .card .body { padding: 12px 0 0; }
 .card h3 { font-size: 16px; }

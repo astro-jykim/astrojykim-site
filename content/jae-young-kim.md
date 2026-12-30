@@ -5,6 +5,8 @@ banner: none
 toc: h2
 ---
 
+<div class="intro" markdown="1">
+
 ![Presenting EHT results on the blazar 3C 279 at the European Astronomical Society Annual Meeting 2022 in Valencia](about/profile.jpg){: .portrait}
 
 Jae-Young Kim  
@@ -14,6 +16,8 @@ Ulsan National Institute of Science and Technology ([UNIST](https://www.unist.ac
 
 [CONTACT](/contact/) · [ORCID](https://orcid.org/0000-0001-8229-7183)
 {: .profile-lines}
+
+</div>
 
 ## Employment
 

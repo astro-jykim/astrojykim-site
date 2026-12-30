@@ -94,6 +94,8 @@ def edge_colour(path) -> str:
              [im.getpixel((x, y)) for y in range(h) for x in (0, 1, w - 2, w - 1)]
         from collections import Counter
         q = Counter((c[0] // 16, c[1] // 16, c[2] // 16) for c in px).most_common(1)[0][0]
+        if min(q) == 15:
+            return "#fff"                           # plots on white: exactly white, so no frame shows
         r, g, b = (v * 16 + 8 for v in q)          # the most common border colour
         return f"rgb({r},{g},{b})"
     except Exception:
@@ -283,6 +285,10 @@ class Builder:
             wrap = (f'<details class="topic papers"><summary>Selected papers <span class="n">{len(cards)}</span></summary>'
                     f'<div class="related">{html_cards}</div></details>')
             c.replace_with(BeautifulSoup(wrap, "html.parser"))
+
+        # <!-- summary-figure -->  ->  the research summary (templates/_summary.html), laid out for each screen size
+        for c in soup.find_all(string=lambda t: isinstance(t, Comment) and t.strip() == "summary-figure"):
+            c.replace_with(BeautifulSoup(self.env.get_template("_summary.html").render(href=self.href), "html.parser"))
 
         # <!-- projects -->  ->  project / facility cards from data/projects.yml
         for c in soup.find_all(string=lambda t: isinstance(t, Comment) and t.strip() == "projects"):
