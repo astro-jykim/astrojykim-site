@@ -332,6 +332,12 @@ class Builder:
             title = html.escape(p.get("title") or "")
             title = re.sub(r"&lt;(/?)(sup|sub|i|b)&gt;", r"<\1\2>", title, flags=re.I)   # keep ADS super/subscripts
             years.setdefault(p.get("year"), []).append({**p, "authors_short": short, "title_html": Markup(title)})
+        # RNAAS notes: first in their year, with a label; not in publications.yml, so not in the metrics
+        for n in reversed(load_yaml("research-notes.yml", []) or []):
+            journal = ", ".join(str(n[k]) for k in ("journal", "volume") if n.get(k))
+            years.setdefault(n.get("year"), []).insert(0, {
+                **n, "authors_short": n.get("authors") or "", "journal": journal, "note": True,
+                "title_html": Markup.escape(n.get("title") or "")})
         return sorted(years.items(), key=lambda kv: -(kv[0] or 0))
 
     @staticmethod
@@ -543,7 +549,6 @@ class Builder:
             for s in load_yaml("submitted.yml", []) or []:
                 subs.append({**s, "authors_html": self.starred_authors(s)})
             ctx["submitted"] = subs
-            ctx["research_notes"] = sorted(load_yaml("research-notes.yml", []) or [], key=lambda p: -(p.get("year") or 0))
             ctx["stats"] = self.pub_stats() if self.site.get("publication_stats", True) else None
         ctx.update(extra or {})
         return tpl.render(**ctx)

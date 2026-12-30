@@ -1,5 +1,5 @@
 # Research Notes of the AAS (RNAAS): moderated but not peer-reviewed, so NASA ADS does not mark them as
-# refereed. Shown at the end of /publications/ and not counted in the metrics.
+# refereed. Shown first in their year under "All papers" on /publications/, not counted in the metrics.
 # scripts/sync_ads.py adds new notes and updates the citations at every build (matched by doi).
 # Entries here are never removed; one can also be added by hand.
 
